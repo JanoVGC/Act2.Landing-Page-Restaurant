@@ -579,34 +579,243 @@ footer p {
 }
 
 footer p:last-child {
-  text-align: right;
-}
+  text-align: right; /* Alinea a la dreta el darrer paràgraf del peu de pàgina. */
+} /* Tanca els estils del darrer paràgraf del peu. */
 
-@media (max-width: 600px) {
-  .dish-card {
-    flex-basis: 100%;
-    max-width: 100%;
-  }
+@media (max-width: 600px) { /* Aplica aquests ajustos en pantalles de mòbil. */
+  .dish-card { /* Fa que cada targeta de plat ocupi l'amplada disponible. */
+    flex-basis: 100%; /* Assigna tota la base de l'espai flex a cada targeta. */
+    max-width: 100%; /* Evita que la targeta superi l'amplada del contenidor. */
+  } /* Tanca els ajustos mòbils de les targetes de plats. */
 
-  .filters {
-    gap: 8px;
-  }
+  .filters { /* Redueix la separació entre els botons dels filtres. */
+    gap: 8px; /* Deixa vuit píxels entre botons. */
+  } /* Tanca els ajustos mòbils del contenidor de filtres. */
 
-  .filter-btn {
-    padding: 9px 16px;
-  }
+  .filter-btn { /* Compacta els botons de filtre en pantalles petites. */
+    padding: 9px 16px; /* Redueix l'espai interior vertical i horitzontal. */
+  } /* Tanca els ajustos mòbils dels botons de filtre. */
 
-  footer {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
+  footer { /* Apila i centra el contingut del peu en mòbil. */
+    flex-direction: column; /* Col·loca els elements del peu en una columna. */
+    align-items: center; /* Centra horitzontalment els elements flexibles. */
+    text-align: center; /* Centra el text del peu de pàgina. */
+  } /* Tanca els ajustos mòbils del peu de pàgina. */
 
-  footer p:last-child {
-    text-align: center;
-  }
-}
+  footer p:last-child { /* Ajusta també l'últim paràgraf del peu en mòbil. */
+    text-align: center; /* Evita que aquest paràgraf conservi l'alineació dreta. */
+  } /* Tanca els ajustos mòbils de l'últim paràgraf. */
+} /* Tanca la media query per a mòbils. */
 
 /* Verificació final: navegació, hero, filtres, plats, begudes i footer amb Flexbox.
    En mòbil, navegació, targetes i footer s'apilen; els filtres fan wrap i les begudes
    conserven el desplaçament horitzontal. El formulari manté CSS Grid. */
+
+/* ============================================
+   GALERIA D'INSTAGRAM AMB CSS GRID
+   ============================================ */
+
+.galeria-section { /* Limita i centra el contenidor principal de la galeria. */
+  width: min(1200px, 92%); /* Usa com a amplada el menor valor entre 1200px i el 92% de la pantalla. */
+  margin: 64px auto 72px; /* Afegeix espai vertical i centra la secció horitzontalment. */
+} /* Tanca els estils del contenidor de galeria. */
+
+.galeria-heading { /* Dona format al títol i a la introducció de la galeria. */
+  max-width: 760px; /* Evita que el text s'estengui massa en pantalles grans. */
+  margin: 0 auto 30px; /* Centra el bloc i el separa dels filtres. */
+  text-align: center; /* Centra el text del títol i la introducció. */
+} /* Tanca els estils de la capçalera de galeria. */
+
+.galeria-eyebrow { /* Destaca el petit identificador de marca sobre el títol. */
+  margin: 0 0 8px; /* Elimina marges sobrants i separa'l del títol. */
+  color: var(--accent-color); /* Utilitza el color d'accent daurat del tema. */
+  font-family: "DM Sans", sans-serif; /* Aplica una tipografia sans-serif importada, amb alternativa genèrica. */
+  font-size: 0.85rem; /* Redueix la mida respecte del text normal. */
+  letter-spacing: 0.18em; /* Separa les lletres per donar-li aparença d'etiqueta. */
+  text-transform: uppercase; /* Mostra el text en majúscules. */
+} /* Tanca els estils de l'identificador de marca. */
+
+.galeria-heading h2 { /* Estilitza el títol principal de la galeria. */
+  margin: 0 0 12px; /* Treu el marge superior i afegeix espai inferior. */
+  color: var(--secondary-color); /* Aplica el color clar de la paleta. */
+  font-family: "Playfair Display", var(--heading-font-family); /* Usa la tipografia importada i la tipografia de títols com a alternativa. */
+  font-size: clamp(2rem, 4vw, 3rem); /* Escala el títol amb la pantalla, entre 2rem i 3rem. */
+} /* Tanca els estils del títol de galeria. */
+
+.galeria-heading > p:last-child { /* Formata el paràgraf descriptiu de la capçalera. */
+  margin: 0; /* Elimina el marge per defecte del paràgraf. */
+  color: var(--white-color); /* Manté el text blanc i llegible sobre el fons fosc. */
+  line-height: 1.7; /* Afegeix espai vertical entre línies per facilitar la lectura. */
+} /* Tanca els estils de la descripció de galeria. */
+
+.galeria-filters { /* Separa els filtres de la graella d'imatges. */
+  margin-bottom: 30px; /* Deixa espai sota els botons de categoria. */
+} /* Tanca els estils del contenidor de filtres de galeria. */
+
+.galeria-filters .filter-btn.active,
+.galeria-filters .filter-btn:hover { /* Ressalta el filtre seleccionat o sota el cursor. */
+  background-color: var(--primary-color); /* Canvia el fons del botó al color principal. */
+  color: var(--secondary-color); /* Canvia el text al color clar per contrastar. */
+} /* Tanca els estats actiu i hover dels filtres. */
+
+.galeria-filters .filter-btn:focus-visible { /* Fa visible el focus del teclat als filtres. */
+  outline: 3px solid var(--accent-color); /* Dibuixa un contorn d'accent al voltant del botó enfocat. */
+  outline-offset: 3px; /* Separa el contorn del botó per fer-lo més llegible. */
+} /* Tanca els estils de focus dels filtres. */
+
+.galeria-grid { /* Organitza les fotos de la galeria amb CSS Grid. */
+  display: grid; /* Activa el model de disposició Grid. */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* Crea quatre columnes iguals que poden encongir-se. */
+  grid-auto-rows: clamp(190px, 20vw, 250px); /* Ajusta l'alçada de les files entre 190px i 250px segons la pantalla. */
+  grid-auto-flow: dense; /* Omple els espais lliures amb els elements següents quan sigui possible. */
+  gap: 15px; /* Manté una separació uniforme entre les fotos. */
+} /* Tanca la configuració de la graella. */
+
+.galeria-item { /* Defineix l'estil base de cada foto o placeholder. */
+  position: relative; /* Permet posicionar l'overlay dins de cada element. */
+  min-width: 0; /* Evita que el contingut forci una amplada mínima excessiva. */
+  overflow: hidden; /* Retalla la imatge i l'overlay a les vores arrodonides. */
+  border: 1px solid color-mix(in srgb, var(--accent-color) 65%, transparent); /* Afegeix una vora daurada subtil. */
+  border-radius: 16px; /* Arrodoneix les cantonades de la foto. */
+  background-color: var(--secondary-color); /* Mostra un fons clar mentre es carrega una imatge. */
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--shadow-color) 18%, transparent); /* Afegeix una ombra suau sota la foto. */
+  isolation: isolate; /* Crea un context d'apilament perquè l'overlay quedi sobre la imatge. */
+} /* Tanca els estils base de cada element de galeria. */
+
+.galeria-item[hidden] { /* Amaga els elements exclosos pel filtre seleccionat. */
+  display: none; /* Treu l'element del flux visual i de la graella. */
+} /* Tanca l'estil dels elements filtrats. */
+
+.galeria-item.destacada { /* Dona més espai a la foto destacada. */
+  grid-column: span 2; /* Ocupa dues columnes de la graella. */
+  grid-row: span 2; /* Ocupa dues files de la graella. */
+} /* Tanca les dimensions de la foto destacada. */
+
+.galeria-item img,
+.galeria-item .placeholder { /* Aplica dimensions i efectes comuns a imatges i placeholders. */
+  display: block; /* Elimina l'espai buit que pot aparèixer sota una imatge en línia. */
+  width: 100%; /* Omple tota l'amplada de l'element de galeria. */
+  height: 100%; /* Omple tota l'alçada de l'element de galeria. */
+  object-fit: cover; /* Retalla el contingut per omplir l'espai sense deformar-lo. */
+  transition: transform 350ms ease; /* Suavitza l'animació d'ampliació en hover o focus. */
+} /* Tanca les regles comunes d'imatges i placeholders. */
+
+.galeria-item .placeholder { /* Centra l'emoji dins del placeholder. */
+  display: flex; /* Activa Flexbox per centrar el contingut. */
+  align-items: center; /* Centra verticalment l'emoji. */
+  justify-content: center; /* Centra horitzontalment l'emoji. */
+  font-size: clamp(3rem, 8vw, 6.5rem); /* Ajusta la mida de l'emoji segons la pantalla. */
+} /* Tanca els estils de centrat del placeholder. */
+
+.placeholder-salon { /* Crea un degradat rosat per representar l'ambient del saló. */
+  background: linear-gradient(145deg, #f8e5df, #d99a9d 55%, #7d3048); /* Combina tons clars i foscos de la paleta. */
+} /* Tanca el fons del placeholder del saló. */
+
+.placeholder-equip { /* Dona un fons propi a la categoria de l'equip. */
+  background: linear-gradient(145deg, #f4e1e6, #c5a059); /* Degrada del rosa pàl·lid al daurat. */
+} /* Tanca el fons del placeholder de l'equip. */
+
+.placeholder-celebracio { /* Dona un fons festiu a la categoria d'esdeveniments. */
+  background: linear-gradient(145deg, #7d3048, #c57d84 55%, #f4e1e6); /* Degrada del bordeus als tons rosats clars. */
+} /* Tanca el fons del placeholder de celebració. */
+
+.placeholder-flors { /* Distingeix visualment el placeholder de les flors. */
+  background: linear-gradient(145deg, #f4e1e6, #e0b28f 55%, #a96672); /* Barreja rosa, préssec i malva en un degradat. */
+} /* Tanca el fons del placeholder de flors. */
+
+.placeholder-macaron { /* Dona un fons suau al placeholder de celebració amb pastís. */
+  background: linear-gradient(145deg, #c5a059, #f4e1e6 52%, #d58e9b); /* Degrada del daurat al rosa clar i malva. */
+} /* Tanca el fons del placeholder del pastís. */
+
+.galeria-overlay { /* Col·loca i estilitza la capa d'informació sobre cada foto. */
+  position: absolute; /* Situa l'overlay respecte de l'element de galeria. */
+  inset: 0; /* Estén l'overlay fins a les quatre vores de la foto. */
+  display: flex; /* Organitza els elements de l'overlay amb Flexbox. */
+  padding: 22px; /* Separa el text de les vores. */
+  flex-direction: column; /* Apila estadístiques, descripció i categoria. */
+  align-items: center; /* Centra horitzontalment el contingut. */
+  justify-content: center; /* Centra verticalment el contingut. */
+  gap: 14px; /* Separa els blocs d'informació. */
+  background: rgba(57, 19, 34, 0.82); /* Enfosqueix la imatge del fons per fer llegible el text. */
+  color: var(--white-color); /* Mostra la informació en blanc. */
+  opacity: 0; /* Amaga l'overlay inicialment. */
+  text-align: center; /* Centra els textos de l'overlay. */
+  transition: opacity 220ms ease; /* Anima suaument l'aparició i desaparició. */
+} /* Tanca els estils de l'overlay. */
+
+.galeria-item:hover .galeria-overlay,
+.galeria-item:focus .galeria-overlay { /* Mostra l'overlay en passar-hi el cursor o enfocar la foto. */
+  opacity: 1; /* Fa visible la informació de la foto. */
+} /* Tanca l'estat visible de l'overlay. */
+
+.galeria-item:hover img,
+.galeria-item:hover .placeholder,
+.galeria-item:focus img,
+.galeria-item:focus .placeholder { /* Amplia la imatge o l'emoji en hover o focus. */
+  transform: scale(1.08); /* Aplica un zoom suau del 8%. */
+} /* Tanca l'efecte d'ampliació. */
+
+.overlay-stats { /* Distribueix els comptadors de likes i comentaris en una fila. */
+  display: flex; /* Activa Flexbox per als comptadors. */
+  flex-wrap: wrap; /* Permet que els comptadors passin a una altra línia si cal. */
+  justify-content: center; /* Centra els comptadors horitzontalment. */
+  gap: 20px; /* Separa els comptadors entre si. */
+} /* Tanca la disposició de les estadístiques. */
+
+.overlay-stat { /* Ressalta visualment els likes i comentaris. */
+  font-family: "DM Sans", sans-serif; /* Utilitza una tipografia sans-serif llegible. */
+  font-size: 1rem; /* Manté una mida de text còmoda. */
+  font-weight: 700; /* Mostra els comptadors en negreta. */
+} /* Tanca els estils de cada estadística. */
+
+.overlay-description { /* Controla l'amplada i la lectura de la descripció. */
+  max-width: 34ch; /* Limita la línia a una amplada aproximada de 34 caràcters. */
+  margin: 0; /* Elimina el marge per defecte del paràgraf. */
+  line-height: 1.5; /* Separa les línies per facilitar la lectura. */
+} /* Tanca els estils de la descripció. */
+
+.overlay-category { /* Dibuixa una etiqueta per indicar la categoria de la foto. */
+  padding: 5px 13px; /* Afegeix espai interior al voltant del text. */
+  border: 1px solid rgba(255, 255, 255, 0.75); /* Emmarca l'etiqueta amb una vora blanca translúcida. */
+  border-radius: 999px; /* Arrodoneix completament l'etiqueta com una píndola. */
+  font-family: "DM Sans", sans-serif; /* Aplica una tipografia sans-serif a l'etiqueta. */
+  font-size: 0.8rem; /* Mostra l'etiqueta una mica més petita que el text normal. */
+  font-weight: 700; /* Ressalta el nom de la categoria en negreta. */
+} /* Tanca els estils de l'etiqueta de categoria. */
+
+@media (max-width: 1024px) { /* Adapta la galeria a tauletes i pantalles mitjanes. */
+  .galeria-grid { /* Redueix el nombre de columnes de la graella. */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Mostra dues columnes d'amplada igual. */
+    grid-auto-rows: clamp(200px, 32vw, 300px); /* Ajusta l'alçada de les files a la mida de la pantalla. */
+  } /* Tanca les regles de graella per a tauleta. */
+} /* Tanca la media query per a pantalles de fins a 1024px. */
+
+@media (max-width: 767px) { /* Adapta la galeria a mòbils amb una amplada inferior a 768px. */
+  .galeria-grid { /* Canvia la graella a una única columna. */
+    grid-template-columns: 1fr; /* Fa que cada foto ocupi una fila sencera. */
+    grid-auto-rows: auto; /* Deixa que l'alçada de les files s'ajusti als elements. */
+    gap: 12px; /* Redueix la separació entre fotos en mòbil. */
+  } /* Tanca els ajustos mòbils de la graella. */
+
+  .galeria-item,
+  .galeria-item.destacada { /* Dona la mateixa mida a totes les fotos en mòbil. */
+    grid-column: span 1; /* Fa que cap foto s'estengui per més d'una columna. */
+    grid-row: span 1; /* Fa que cap foto ocupi diverses files. */
+    aspect-ratio: 1 / 1; /* Manté les fotos quadrades. */
+  } /* Tanca les mides mòbils dels elements de galeria. */
+
+  .galeria-overlay { /* Manté la informació visible en mòbil, on no hi ha hover. */
+    padding: 16px; /* Redueix el marge interior de l'overlay en pantalles petites. */
+    justify-content: flex-end; /* Col·loca la informació a la part inferior de la foto. */
+    background: linear-gradient(180deg, transparent 10%, rgba(57, 19, 34, 0.86) 100%); /* Enfosqueix la zona inferior per llegir el text sobre la imatge. */
+    opacity: 1; /* Mostra sempre l'overlay en mòbil. */
+  } /* Tanca els ajustos mòbils de l'overlay. */
+} /* Tanca la media query per a mòbils. */
+
+@media (prefers-reduced-motion: reduce) { /* Respecta la preferència del sistema per reduir el moviment. */
+  .galeria-item img,
+  .galeria-item .placeholder,
+  .galeria-overlay { /* Redueix les transicions d'imatges i overlays. */
+    transition-duration: 0.01ms; /* Fa que les animacions acabin pràcticament de manera immediata. */
+  } /* Tanca les regles per reduir el moviment. */
+} /* Tanca la media query de moviment reduït. */

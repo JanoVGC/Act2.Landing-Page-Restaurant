@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LA VIE EN ROSE</title>
-    <!-- Google Fonts aquí -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,6 +19,7 @@
                 <li><a href="#sobre-nosaltres">Sobre nosaltres</a></li>
                 <li><a href="#menu">Menú</a></li>
                 <li><a href="#reserva">Reserva</a></li>
+                <li><a href="#galeria">Galeria</a></li>
             </ul>
         </nav>
     </header> 
@@ -182,6 +185,92 @@
         </form>
     </section>
 
+    <!-- GALERIA D'INSTAGRAM -->
+    <section class="galeria-section" id="galeria" aria-labelledby="galeria-title">
+        <div class="galeria-heading">
+            <p class="galeria-eyebrow">#lavieenroseparis</p>
+            <h2 id="galeria-title">Moments per assaborir</h2>
+            <p>Descobreix els nostres dolços, els racons de la pastisseria i les petites històries que fan especial cada visita.</p>
+        </div>
+
+        <div class="category-filters galeria-filters">
+            <div class="filters" role="group" aria-label="Filtra les fotos per categoria">
+                <button class="filter-btn active" type="button" data-category="tots" aria-pressed="true" aria-controls="galeria-grid">Tots</button>
+                <button class="filter-btn" type="button" data-category="plats" aria-pressed="false" aria-controls="galeria-grid">Plats</button>
+                <button class="filter-btn" type="button" data-category="ambient" aria-pressed="false" aria-controls="galeria-grid">Ambient</button>
+                <button class="filter-btn" type="button" data-category="equip" aria-pressed="false" aria-controls="galeria-grid">Equip</button>
+                <button class="filter-btn" type="button" data-category="esdeveniments" aria-pressed="false" aria-controls="galeria-grid">Esdeveniments</button>
+            </div>
+        </div>
+
+        <div class="galeria-grid" id="galeria-grid" aria-live="polite">
+            <article class="galeria-item destacada" data-category="plats" tabindex="0">
+                <img src="assets/croissant%20con%20fokin%20cafe%20panza%20panza%20panza.png" alt="Croissant artesanal amb cafè acabat de servir" loading="lazy">
+                <div class="galeria-overlay">
+                    <div class="overlay-stats"><span class="overlay-stat">♡ 248</span><span class="overlay-stat">▢ 18</span></div>
+                    <p class="overlay-description">El nostre croissant daurat, fet cada matí amb mantega francesa.</p>
+                    <span class="overlay-category">Plats</span>
+                </div>
+            </article>
+            <article class="galeria-item" data-category="plats" tabindex="0">
+                <img src="assets/autobus%20londinense%20pero%20de%20azucar.png" alt="Pastís Saint-Honoré rosat elaborat artesanalment" loading="lazy">
+                <div class="galeria-overlay">
+                    <div class="overlay-stats"><span class="overlay-stat">♡ 186</span><span class="overlay-stat">▢ 12</span></div>
+                    <p class="overlay-description">Saint-Honoré rosé amb crema lleugera i gerds frescos.</p>
+                    <span class="overlay-category">Plats</span>
+                </div>
+            </article>
+            <article class="galeria-item" data-category="ambient" tabindex="0">
+                <img src="assets/generate_an_image_of_the_team_at_this_coffee_shop_where_a_warm_working_atmosphere_is_fostered_x9sxr9lgdxbtr3t69o2l_1.png" alt="Equip del restaurant en un ambient de treball càlid i acollidor" loading="lazy">
+                <div class="galeria-overlay">
+                    <div class="overlay-stats"><span class="overlay-stat">♡ 132</span><span class="overlay-stat">▢ 9</span></div>
+                    <p class="overlay-description">Un raconet càlid per allargar la sobretaula sense presses.</p>
+                    <span class="overlay-category">Ambient</span>
+                </div>
+            </article>
+            <article class="galeria-item" data-category="plats" tabindex="0">
+                <img src="assets/aixo%20ns%20que%20cony%20es%20pero%20te%20pinton.png" alt="Mille-feuille de violeta i gerd" loading="lazy">
+                <div class="galeria-overlay">
+                    <div class="overlay-stats"><span class="overlay-stat">♡ 204</span><span class="overlay-stat">▢ 15</span></div>
+                    <p class="overlay-description">Capes cruixents, violeta delicada i un cor de gerd silvestre.</p>
+                    <span class="overlay-category">Plats</span>
+                </div>
+            </article>
+            <article class="galeria-item" data-category="equip" tabindex="0">
+                <img src="assets/generate_an_image_of_the_pastry_chef_in_his_kitchen_at_that_pastry_shop_q3anm2edx5891o8hp0td_0.png" alt="Pastisser preparant dolços a la cuina de la pastisseria" loading="lazy">
+                <div class="galeria-overlay">
+                    <div class="overlay-stats"><span class="overlay-stat">♡ 176</span><span class="overlay-stat">▢ 11</span></div>
+                    <p class="overlay-description">Les mans i el cor que donen vida a cada creació.</p>
+                    <span class="overlay-category">Equip</span>
+                </div>
+            </article>
+            <article class="galeria-item" data-category="esdeveniments" tabindex="0">
+                <img src="assets/generate_an_image_of_a_setting_for_a_special_gathering_with_people_toasting_with_champagne_and_eati_1hkdvxr66f36q8e4wruf_2.png" alt="Persones brindant amb xampany en una trobada especial" loading="lazy">
+                <div class="galeria-overlay">
+                    <div class="overlay-stats"><span class="overlay-stat">♡ 221</span><span class="overlay-stat">▢ 20</span></div>
+                    <p class="overlay-description">Brindem pels moments bonics i les trobades especials.</p>
+                    <span class="overlay-category">Esdeveniments</span>
+                </div>
+            </article>
+            <article class="galeria-item" data-category="ambient" tabindex="0">
+                <img src="assets/generate_an_image_of_a_caf_setting_with_flowers_q3t0ftgfa1652nj8lsy9_0.png" alt="Taula de cafeteria decorada amb flors fresques" loading="lazy">
+                <div class="galeria-overlay">
+                    <div class="overlay-stats"><span class="overlay-stat">♡ 143</span><span class="overlay-stat">▢ 7</span></div>
+                    <p class="overlay-description">Flors fresques i petits detalls que vesteixen la casa.</p>
+                    <span class="overlay-category">Ambient</span>
+                </div>
+            </article>
+            <article class="galeria-item" data-category="esdeveniments" tabindex="0">
+                <img src="assets/generate_an_image_of_a_special_cake_for_a_special_day_jjlmt12jv1v2mn6goy1a_2.png" alt="Pastís especial decorat per celebrar un dia assenyalat" loading="lazy">
+                <div class="galeria-overlay">
+                    <div class="overlay-stats"><span class="overlay-stat">♡ 198</span><span class="overlay-stat">▢ 14</span></div>
+                    <p class="overlay-description">Un pastís especial per celebrar els dies que importen.</p>
+                    <span class="overlay-category">Esdeveniments</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer>
         <p>&copy; 2024 LA VIE EN ROSE. Tots els drets reservats.</p>
@@ -191,7 +280,7 @@
 
     <!-- Fragment de JavaScript extret d'IA (Github Copilot) per fer funcional el filtre de croissants i pastissos-->
     <script>
-        const filterButtons = document.querySelectorAll(".filter-btn");
+        const filterButtons = document.querySelectorAll("#llista-plats .filter-btn");
         const dishCards = document.querySelectorAll(".dish-card");
 
         filterButtons.forEach((button) => {
@@ -208,6 +297,28 @@
                     card.hidden =
                         selectedCategory !== "tots" &&
                         card.dataset.category !== selectedCategory;
+                });
+            });
+        });
+    </script>
+    <script>
+        const galleryFilterButtons = document.querySelectorAll(".galeria-filters .filter-btn");
+        const galleryItems = document.querySelectorAll(".galeria-item");
+
+        galleryFilterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const selectedCategory = button.dataset.category;
+
+                galleryFilterButtons.forEach((filterButton) => {
+                    const isActive = filterButton === button;
+                    filterButton.classList.toggle("active", isActive);
+                    filterButton.setAttribute("aria-pressed", String(isActive));
+                });
+
+                galleryItems.forEach((item) => {
+                    item.hidden =
+                        selectedCategory !== "tots" &&
+                        item.dataset.category !== selectedCategory;
                 });
             });
         });
