@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LA VIE EN ROSE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -11,18 +12,28 @@
 </head>
 <body>
     <!-- HEADER amb navegació -->
-    <header>
-        <nav>
-            <div class="logo">LA VIE EN ROSE</div>
-            <ul class="nav-menu">
-                <li><a href="#inici">Inici</a></li>
-                <li><a href="#sobre-nosaltres">Sobre nosaltres</a></li>
-                <li><a href="#menu">Menú</a></li>
-                <li><a href="#reserva">Reserva</a></li>
-                <li><a href="#galeria">Galeria</a></li>
-            </ul>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-light site-navbar">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#inici">
+                    <span class="logo" aria-hidden="true"></span>
+                    <span>LA VIE EN ROSE</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Obre el menú de navegació">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#inici">Inici</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#sobre-nosaltres">Sobre nosaltres</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#menu">Menú</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#reserva">Reserva</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+                    </ul>
+                </div>
+            </div>
         </nav>
-    </header> 
+    </header>
 
     <img class="nav-image" src="assets/_139c9eb3-7459-443d-9146-c780df466859.png" alt="Pastisseria francesa">
 
@@ -30,7 +41,7 @@
     <section id="inici" class="hero">
         <h1>"Dolçor artesanal, elegància francesa."</h1>
         <p>Endinsa't en un raconet de París on l'artesania i l'elegància es troben. Un espai càlid i romàntic dissenyat per gaudir de la millor alta pastisseria francesa: des de delicats macarons i croissants cruixents fins a dolços artesanals elaborats amb tota la passió.</p>
-        <a href="#reserva" class="btn-primary">Reserva ara</a>
+        <button class="btn btn-primary btn-lg" type="button" data-bs-toggle="modal" data-bs-target="#reservaModal">Reserva ara</button>
     </section>
 
     <!-- SOBRE NOSALTRES -->
@@ -146,43 +157,56 @@
         </div>
     </section>
 
-    <!-- FORMULARI DE RESERVA -->
-    <section id="reserva" class="reservation">
-        <h2>Reserva la teva taula</h2>
-        <form class="reservation-form">
-            <div class="form-group">
-                <label for="name">Nom complet</label>
-                <input type="text" id="name" name="name" required>
+    <!-- DISPONIBILITAT DE RESERVES -->
+    <section id="reserva" class="reservation booking-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2>Reserva la teva taula</h2>
+                <p class="booking-intro">Tria el moment perfecte per gaudir d'una pausa dolça a París.</p>
             </div>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="card availability-card h-100 shadow">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                                <h3 class="card-title h5 mb-0">13:00 – 15:00</h3>
+                                <span class="badge text-bg-success">Disponible</span>
+                            </div>
+                            <p class="card-text">Un esmorzar tardà o una pausa dolça a la tarda.</p>
+                            <p class="availability-count mt-auto"><strong>8 taules</strong> disponibles</p>
+                            <button class="btn btn-primary w-100" type="button" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="card availability-card h-100 shadow">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                                <h3 class="card-title h5 mb-0">17:00 – 19:00</h3>
+                                <span class="badge text-bg-warning">Poques places</span>
+                            </div>
+                            <p class="card-text">L'hora ideal per compartir cafè i pastisseria.</p>
+                            <p class="availability-count mt-auto"><strong>2 taules</strong> disponibles</p>
+                            <button class="btn btn-primary w-100" type="button" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="card availability-card h-100 shadow">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                                <h3 class="card-title h5 mb-0">19:00 – 21:00</h3>
+                                <span class="badge text-bg-danger">Complet</span>
+                            </div>
+                            <p class="card-text">La franja més sol·licitada per a les nostres postres.</p>
+                            <p class="availability-count mt-auto"><strong>0 taules</strong> disponibles</p>
+                            <button class="btn btn-secondary w-100" type="button" disabled>No disponible</button>
+                        </div>
+                    </article>
+                </div>
             </div>
-
-            <div class="form-group">
-                <label for="date">Data</label>
-                <input type="date" id="date" name="date" required>
-            </div>
-
-            <div class="form-group">
-                <label for="time">Hora</label>
-                <input type="time" id="time" name="time" required>
-            </div>
-
-            <div class="form-group">
-                <label for="guests">Número de persones</label>
-                <select id="guests" name="guests">
-                    <option value="1">1 persona</option>
-                    <option value="2">2 persones</option>
-                    <option value="3">3 persones</option>
-                    <option value="4">4 persones</option>
-                    <option value="5">5+ persones</option>
-                </select>
-            </div>
-
-            <button type="submit" class="btn-primary submit-btn">Confirmar reserva</button>
-        </form>
+            <p class="text-center mt-4 mb-0">Les disponibilitats poden variar. Confirma la teva reserva i ens posarem en contacte amb tu.</p>
+        </div>
     </section>
 
     <!-- GALERIA D'INSTAGRAM -->
@@ -272,11 +296,133 @@
     </section>
 
     <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2024 LA VIE EN ROSE. Tots els drets reservats.</p>
-        <p> 4 Rue Royale, 75008 París, França | Tel: +33 1 42 60 21 79</p>
+    <footer id="contacte" class="site-footer bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <h2 class="h5">LA VIE EN ROSE</h2>
+                    <p class="mb-0">Dolçor artesanal i elegància francesa al cor de París.</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h2 class="h5">Visita'ns</h2>
+                    <p class="mb-1">4 Rue Royale, 75008 París, França</p>
+                    <p class="mb-0"><a href="tel:+33142602179">+33 1 42 60 21 79</a></p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h2 class="h5">Segueix-nos</h2>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="https://www.instagram.com/" aria-label="Instagram de LA VIE EN ROSE">Instagram</a>
+                        <a href="https://www.facebook.com/" aria-label="Facebook de LA VIE EN ROSE">Facebook</a>
+                        <a href="mailto:bonjour@lavieenrose.fr">Email</a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <p class="mb-0 text-center">&copy; 2026 LA VIE EN ROSE. Tots els drets reservats.</p>
+        </div>
     </footer>
 
+    <!-- MODAL DE RESERVA -->
+    <div class="modal fade" id="reservaModal" tabindex="-1" aria-labelledby="reservaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="reservaModalLabel">Reserva la teva taula</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tanca"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Explica'ns quan ens vols visitar i prepararem una experiència ben especial.</p>
+                    <form id="formReserva" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label" for="nomModal">Nom complet <span class="text-danger">*</span></label>
+                            <input class="form-control" type="text" id="nomModal" autocomplete="name" required>
+                            <div class="invalid-feedback">Si us plau, introdueix el teu nom.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="emailModal">Email <span class="text-danger">*</span></label>
+                            <input class="form-control" type="email" id="emailModal" autocomplete="email" required>
+                            <div class="invalid-feedback">Introdueix una adreça electrònica vàlida.</div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label" for="dataModal">Data <span class="text-danger">*</span></label>
+                                <input class="form-control" type="date" id="dataModal" required>
+                                <div class="invalid-feedback">Tria una data per a la reserva.</div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label" for="horaModal">Hora <span class="text-danger">*</span></label>
+                                <select class="form-select" id="horaModal" required>
+                                    <option value="">Selecciona una franja...</option>
+                                    <option value="13:00">13:00 – 15:00</option>
+                                    <option value="17:00">17:00 – 19:00</option>
+                                </select>
+                                <div class="invalid-feedback">Tria una franja disponible.</div>
+                            </div>
+                        </div>
+                        <div class="mt-3 mb-3">
+                            <label class="form-label" for="persones">Nombre de persones <span class="text-danger">*</span></label>
+                            <select class="form-select" id="persones" required>
+                                <option value="">Selecciona...</option>
+                                <option value="1">1 persona</option>
+                                <option value="2">2 persones</option>
+                                <option value="3">3 persones</option>
+                                <option value="4">4 persones</option>
+                                <option value="5">5 o més persones</option>
+                            </select>
+                            <div class="invalid-feedback">Selecciona quantes persones vindreu.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="comentaris">Comentaris (opcional)</label>
+                            <textarea class="form-control" id="comentaris" rows="2"></textarea>
+                        </div>
+                        <div class="alert alert-info mb-0" role="alert">
+                            <small><strong>Nota:</strong> Et confirmarem la reserva per email.</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel·lar</button>
+                    <button class="btn btn-primary" type="button" onclick="confirmarReserva()">Confirmar reserva</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+    </script>
+    <script>
+    function confirmarReserva() {
+        const modal = bootstrap.Modal.getInstance(document.getElementById('reservaModal'));
+        modal.hide();
+
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3';
+        alertDiv.style.zIndex = '9999';
+        alertDiv.style.maxWidth = '500px';
+        alertDiv.innerHTML = `
+            <h4 class="alert-heading">Reserva confirmada!</h4>
+            <p class="mb-0">Rebràs un email aviat.</p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.body.appendChild(alertDiv);
+
+        setTimeout(() => alertDiv.remove(), 5000);
+    }
+    </script>
 
     <!-- Fragment de JavaScript extret d'IA (Github Copilot) per fer funcional el filtre de croissants i pastissos-->
     <script>

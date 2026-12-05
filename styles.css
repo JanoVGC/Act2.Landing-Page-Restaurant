@@ -20,6 +20,12 @@
   /* Tipografies */
   --font-family: Georgia, "Times New Roman", serif; /* Tipografia general amb alternatives compatibles. */
   --heading-font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; /* Tipografia decorativa dels títols. */
+
+  --bs-primary: #7D3048;
+  --bs-primary-rgb: 125, 48, 72;
+  --bs-secondary: #C5A059;
+  --bs-secondary-rgb: 197, 160, 89;
+  --bs-body-font-family: "DM Sans", sans-serif;
 }
 
 
@@ -726,6 +732,135 @@ footer p:last-child {
 .placeholder-macaron { /* Dona un fons suau al placeholder de celebració amb pastís. */
   background: linear-gradient(145deg, #c5a059, #f4e1e6 52%, #d58e9b); /* Degrada del daurat al rosa clar i malva. */
 } /* Tanca el fons del placeholder del pastís. */
+
+/* ============================================
+   BOOTSTRAP: RESERVES
+   ============================================ */
+
+.site-navbar {
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 0;
+  gap: 0;
+}
+
+.site-navbar .logo {
+  width: 48px;
+  height: 48px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.site-navbar .navbar-brand {
+  color: var(--primary-color);
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+}
+
+.site-navbar .nav-link {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus-visible {
+  color: #5E2436;
+}
+
+.booking-section {
+  width: 100%;
+  margin: 64px 0;
+  padding: 48px 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--secondary-color);
+  box-shadow: none;
+}
+
+.booking-section h2 {
+  color: var(--primary-color);
+  font-family: "Playfair Display", var(--heading-font-family);
+}
+
+.booking-intro {
+  color: var(--primary-color);
+}
+
+.availability-card {
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+  border-radius: 16px;
+  background-color: var(--white-color);
+}
+
+.availability-card .card-title,
+.availability-card .card-text,
+.availability-count {
+  color: var(--primary-color);
+}
+
+.availability-card .card-title {
+  font-family: "Playfair Display", var(--heading-font-family);
+}
+
+.availability-card .btn-primary,
+.modal .btn-primary {
+  border-color: var(--primary-color);
+  background-color: var(--primary-color);
+  color: var(--white-color);
+}
+
+.availability-card .btn-primary:hover,
+.modal .btn-primary:hover {
+  border-color: #5E2436;
+  background-color: #5E2436;
+  color: var(--white-color);
+}
+
+.modal-content {
+  border: 1px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
+  border-radius: 18px;
+}
+
+.modal-title {
+  color: var(--primary-color);
+  font-family: "Playfair Display", var(--heading-font-family);
+}
+
+.modal .form-label {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.site-footer {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 2rem 0;
+  align-items: initial;
+  justify-content: initial;
+  color: var(--white-color);
+  text-align: left;
+}
+
+.site-footer h2,
+.site-footer p {
+  color: var(--white-color);
+}
+
+.site-footer p:last-child {
+  text-align: inherit;
+}
+
+.site-footer a {
+  color: var(--secondary-color);
+}
+
+@media (max-width: 575.98px) {
+  .booking-section {
+    padding: 36px 0;
+  }
+}
 
 .galeria-overlay { /* Col·loca i estilitza la capa d'informació sobre cada foto. */
   position: absolute; /* Situa l'overlay respecte de l'element de galeria. */
