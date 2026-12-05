@@ -793,6 +793,7 @@ footer p:last-child {
 }
 
 .availability-card {
+  min-height: 15rem;
   border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
   border-radius: 16px;
   background-color: var(--white-color);
