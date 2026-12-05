@@ -21,11 +21,11 @@
   --font-family: Georgia, "Times New Roman", serif; /* Tipografia general amb alternatives compatibles. */
   --heading-font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; /* Tipografia decorativa dels títols. */
 
-  --bs-primary: #7D3048;
-  --bs-primary-rgb: 125, 48, 72;
-  --bs-secondary: #C5A059;
-  --bs-secondary-rgb: 197, 160, 89;
-  --bs-body-font-family: "DM Sans", sans-serif;
+  --bs-primary: #7D3048; /* Adapta el color primary de Bootstrap al bordeus de la marca. */
+  --bs-primary-rgb: 125, 48, 72; /* Versió RGB per als fons i les ombres amb transparència. */
+  --bs-secondary: #C5A059; /* Adapta el color secondary de Bootstrap a l'accent daurat. */
+  --bs-secondary-rgb: 197, 160, 89; /* Versió RGB del color secondary per als components. */
+  --bs-body-font-family: "DM Sans", sans-serif; /* Aplica la tipografia general de la web a Bootstrap. */
 }
 
 
@@ -170,8 +170,8 @@ nav {
 }
 
 .hero .btn-primary.btn-lg {
-  padding: 1rem 2.5rem;
-  font-size: 1.1rem;
+  padding: 1rem 2.5rem; /* Recupera el farciment gran del botó de Bootstrap. */
+  font-size: 1.1rem; /* Manté el text ampli del modificador btn-lg. */
 }
 
 /* ============================================
@@ -743,128 +743,128 @@ footer p:last-child {
    ============================================ */
 
 .site-navbar {
-  max-width: none;
-  min-height: 0;
-  margin: 0;
-  padding: 10px 0;
-  gap: 0;
+  max-width: none; /* Allibera la navbar Bootstrap del límit d'amplada de les nav antigues. */
+  min-height: 0; /* Deixa que l'alçada depengui del contingut i del breakpoint. */
+  margin: 0; /* Elimina el marge heretat de l'estil anterior de navegació. */
+  padding: 10px 0; /* Manté un espaiat vertical compacte al header. */
+  gap: 0; /* Evita espais flexibles no desitjats dins del contenidor Bootstrap. */
 }
 
 .site-navbar .logo {
-  width: 48px;
-  height: 48px;
-  background-size: contain;
-  background-repeat: no-repeat;
+  width: 48px; /* Redueix el logotip perquè s'ajusti a la navbar. */
+  height: 48px; /* Conserva una proporció quadrada i compacta. */
+  background-size: contain; /* Mostra el logotip complet sense retallar-lo. */
+  background-repeat: no-repeat; /* Evita repetir la imatge de fons del logotip. */
 }
 
 .site-navbar .navbar-brand {
-  color: var(--secondary-color);
-  font-family: var(--heading-font-family);
-  font-weight: 700;
+  color: var(--secondary-color); /* Manté el nom del restaurant contrastat sobre el fons fosc. */
+  font-family: var(--heading-font-family); /* Aplica la tipografia decorativa de la marca. */
+  font-weight: 700; /* Ressalta el nom del restaurant. */
 }
 
 .site-navbar .nav-link {
-  color: var(--secondary-color);
-  font-weight: 600;
+  color: var(--secondary-color); /* Fa llegibles els enllaços sobre la navbar fosca. */
+  font-weight: 600; /* Dona més presència als enllaços de navegació. */
 }
 
 .site-navbar .nav-link:hover,
 .site-navbar .nav-link:focus-visible {
-  color: var(--accent-color);
+  color: var(--accent-color); /* Destaca els enllaços en hover i quan reben focus de teclat. */
 }
 
 .booking-section {
-  width: 100%;
-  margin: 64px 0;
-  padding: 48px 0;
-  border: 0;
-  border-radius: 0;
-  background: var(--secondary-color);
-  box-shadow: none;
+  width: 100%; /* Estén la franja de disponibilitat a tota l'amplada de la pàgina. */
+  margin: 64px 0; /* Separa la secció de les seccions veïnes. */
+  padding: 48px 0; /* Afegeix espai vertical al voltant de la graella Bootstrap. */
+  border: 0; /* Treu la vora del panell de reserva anterior. */
+  border-radius: 0; /* Manté rectes les vores de la franja de fons. */
+  background: var(--secondary-color); /* Usa el rosa clar de la paleta com a fons de secció. */
+  box-shadow: none; /* Evita una ombra exterior innecessària a tota la secció. */
 }
 
 .booking-section h2 {
-  color: var(--primary-color);
-  font-family: "Playfair Display", var(--heading-font-family);
+  color: var(--primary-color); /* Dona contrast al títol sobre el fons clar. */
+  font-family: "Playfair Display", var(--heading-font-family); /* Harmonitza el títol amb els altres encapçalaments. */
 }
 
 .booking-intro {
-  color: var(--primary-color);
+  color: var(--primary-color); /* Manté el text introductori llegible sobre el rosa clar. */
 }
 
 .availability-card {
-  min-height: 15rem;
-  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
-  border-radius: 16px;
-  background-color: var(--white-color);
+  min-height: 15rem; /* Iguala l'alçada visual de les targetes en cada breakpoint. */
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent); /* Emmarca subtilment cada franja amb el daurat. */
+  border-radius: 16px; /* Arrodoneix les cantonades de les targetes. */
+  background-color: var(--white-color); /* Separa les targetes del fons rosa de la secció. */
 }
 
 .availability-card .card-title,
 .availability-card .card-text,
 .availability-count {
-  color: var(--primary-color);
+  color: var(--primary-color); /* Aplica el color de marca al text de les targetes. */
 }
 
 .availability-card .card-title {
-  font-family: "Playfair Display", var(--heading-font-family);
+  font-family: "Playfair Display", var(--heading-font-family); /* Dona un estil de pastisseria francesa als horaris. */
 }
 
 .availability-card .btn-primary,
 .modal .btn-primary {
-  border-color: var(--primary-color);
-  background-color: var(--primary-color);
-  color: var(--white-color);
+  border-color: var(--primary-color); /* Coordina la vora del botó amb el color principal. */
+  background-color: var(--primary-color); /* Personalitza els botons Bootstrap amb el bordeus de marca. */
+  color: var(--white-color); /* Garanteix contrast del text sobre el botó fosc. */
 }
 
 .availability-card .btn-primary:hover,
 .modal .btn-primary:hover {
-  border-color: #5E2436;
-  background-color: #5E2436;
-  color: var(--white-color);
+  border-color: #5E2436; /* Enfosqueix la vora quan s'interactua amb el botó. */
+  background-color: #5E2436; /* Enfosqueix el fons del botó en hover. */
+  color: var(--white-color); /* Conserva el contrast del text durant el hover. */
 }
 
 .modal-content {
-  border: 1px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
-  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 50%, transparent); /* Emmarca el modal amb un accent daurat suau. */
+  border-radius: 18px; /* Suavitza les cantonades del diàleg. */
 }
 
 .modal-title {
-  color: var(--primary-color);
-  font-family: "Playfair Display", var(--heading-font-family);
+  color: var(--primary-color); /* Ressalta el títol del modal amb el color de marca. */
+  font-family: "Playfair Display", var(--heading-font-family); /* Manté coherència tipogràfica amb la resta de la pàgina. */
 }
 
 .modal .form-label {
-  color: var(--primary-color);
-  font-weight: 600;
+  color: var(--primary-color); /* Fa visibles les etiquetes dins del modal. */
+  font-weight: 600; /* Distingeix les etiquetes dels valors dels camps. */
 }
 
 .site-footer {
-  display: block;
-  max-width: none;
-  margin: 0;
-  padding: 2rem 0;
-  align-items: initial;
-  justify-content: initial;
-  color: var(--white-color);
-  text-align: left;
+  display: block; /* Permet que el footer interior utilitzi la graella Bootstrap. */
+  max-width: none; /* Elimina el límit d'amplada del footer flex antic. */
+  margin: 0; /* Deixa que el container Bootstrap gestioni l'alineació horitzontal. */
+  padding: 2rem 0; /* Afegeix espai vertical al peu de pàgina. */
+  align-items: initial; /* Neutralitza l'alineació flex de l'estil anterior del footer. */
+  justify-content: initial; /* Neutralitza la distribució flex antiga del footer. */
+  color: var(--white-color); /* Mostra el text del footer en blanc sobre fons fosc. */
+  text-align: left; /* Alinea les columnes de contacte a l'esquerra. */
 }
 
 .site-footer h2,
 .site-footer p {
-  color: var(--white-color);
+  color: var(--white-color); /* Manté els títols i paràgrafs llegibles al footer fosc. */
 }
 
 .site-footer p:last-child {
-  text-align: inherit;
+  text-align: inherit; /* Evita que la regla antiga alinei el copyright a la dreta. */
 }
 
 .site-footer a {
-  color: var(--secondary-color);
+  color: var(--secondary-color); /* Manté els enllaços del footer visibles i coherents amb la paleta. */
 }
 
 @media (max-width: 575.98px) {
   .booking-section {
-    padding: 36px 0;
+    padding: 36px 0; /* Redueix l'espai vertical de la secció en mòbils petits. */
   }
 }
 
