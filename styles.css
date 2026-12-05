@@ -753,19 +753,19 @@ footer p:last-child {
 }
 
 .site-navbar .navbar-brand {
-  color: var(--primary-color);
+  color: var(--secondary-color);
   font-family: var(--heading-font-family);
   font-weight: 700;
 }
 
 .site-navbar .nav-link {
-  color: var(--primary-color);
+  color: var(--secondary-color);
   font-weight: 600;
 }
 
 .site-navbar .nav-link:hover,
 .site-navbar .nav-link:focus-visible {
-  color: #5E2436;
+  color: var(--accent-color);
 }
 
 .booking-section {
