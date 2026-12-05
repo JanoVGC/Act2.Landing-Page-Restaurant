@@ -169,6 +169,11 @@ nav {
   line-height: 1.7; /* Afegeix espai entre línies per facilitar la lectura. */
 }
 
+.hero .btn-primary.btn-lg {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+}
+
 /* ============================================
    BOTONS
    ============================================ */
